@@ -1,0 +1,40 @@
+name: 仓库审查
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repository:
+    name: repo-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - name: 按实际变更生成审查清单
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tools/flow.mjs review "$BASE"
+      - name: 仓库文档、流程测试
+        run: |
+          node tools/flow.mjs check
+          node --test tools/flow.test.mjs
+      - name: 核对 PR 描述与规范版本
+        if: github.event_name == 'pull_request'
+        run: node tools/flow.mjs pr
+      - name: 演示测试与构建
+        if: steps.scope.outputs.demo == 'true'
+        working-directory: demo
+        run: |
+          npm ci
+          npm run check

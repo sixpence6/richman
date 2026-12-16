@@ -1,0 +1,7 @@
+interface:
+  display_name: "teach · 带我走下一步"
+  short_description: "只读查看当前进度，用白话教你下一步做什么、怎么判断做对了"
+  default_prompt: "$teach 我不熟悉开发流程，请看看我现在到哪一步了，教我下一步怎么做。"
+
+policy:
+  allow_implicit_invocation: false

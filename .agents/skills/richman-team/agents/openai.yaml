@@ -1,0 +1,4 @@
+interface:
+  display_name: "Richman 团队协作"
+  short_description: "从团队决策拆分依赖工单，按需指导认领、开发、审查和项目交接"
+  default_prompt: "请使用 $richman-team 根据仓库已确认的决策，整理可并行认领的工单草稿，先不发布。"

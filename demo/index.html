@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/dice.svg" />
+    <title>金币小镇 · 展示原型</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/dice.svg" alt="" />
+        <h1>金币小镇</h1>
+      </div>
+      <span class="mode">展示原型</span>
+      <nav aria-label="游戏选项">
+        <button id="how">游戏规则</button>
+        <button id="volume" aria-label="开启音效"></button>
+        <button id="reset" aria-label="重新开始" title="重新开始"></button>
+      </nav>
+    </header>
+    <main>
+      <section class="board" aria-label="金币小镇棋盘">
+        <div class="town">
+          <div class="counter"></div>
+          <div class="die" aria-hidden="true"></div>
+          <button id="roll"></button>
+        </div>
+      </section>
+      <aside>
+        <section class="panel">
+          <h2 id="status">玩家信息</h2>
+          <div id="players" aria-live="polite"></div>
+        </section>
+        <section class="panel history">
+          <h2 id="history">游戏动态</h2>
+          <ol role="log" tabindex="0" aria-label="游戏动态，最新在前"></ol>
+        </section>
+      </aside>
+    </main>
+    <footer>仅供展示 · 玩法未定 · 税率与金额均为虚构</footer>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

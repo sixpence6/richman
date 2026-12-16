@@ -1,0 +1,8 @@
+[
+  { "name": "area:rules", "color": "1D76DB", "description": "玩法、规则与状态变化" },
+  { "name": "area:ui", "color": "8250DF", "description": "界面、交互与视觉素材" },
+  { "name": "area:content", "color": "0E8A16", "description": "财税知识、教学内容与事实复核" },
+  { "name": "area:repo", "color": "546E7A", "description": "仓库协作、自动化与维护交接" },
+  { "name": "ready", "color": "B7EFCA", "description": "验收明确、无未完成的硬前置、尚无人认领" },
+  { "name": "priority:high", "color": "B60205", "description": "需要优先处理，原因在工单中说明" }
+]
