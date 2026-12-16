@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import {
   appendFileSync,
   copyFileSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -38,6 +39,7 @@ function sandbox(t) {
     'docs/review.md',
     'docs/maintenance.md',
     'docs/status.md',
+    'docs/start.md',
     'docs/rehearsal.md',
     'docs/content.md',
     '.github/ISSUE_TEMPLATE/task.md',
@@ -80,8 +82,63 @@ function sandbox(t) {
   git('add', '.');
   git('commit', '-m', 'fixture');
   const outputs = () => readFileSync(env.GITHUB_OUTPUT, 'utf8');
-  return { path, git, flow, version, pr, outputs };
+  const diagnose = (options = {}) =>
+    spawnSync(process.execPath, ['tools/flow.mjs', 'doctor'], {
+      cwd,
+      env: { ...env, ...options },
+      encoding: 'utf8',
+    });
+  return { path, git, flow, version, pr, outputs, diagnose };
 }
+
+test('doctor 对新克隆只给建议，不安装、不确认、不改配置；安装后可通过', (t) => {
+  const { path, git, flow, diagnose } = sandbox(t);
+  git('remote', 'add', 'origin', 'https://github.com/sixpence6/richman.git');
+  const config = readFileSync(path('.git/config'), 'utf8');
+  const first = diagnose();
+  assert.equal(first.status, 1);
+  assert.match(first.stdout, /尚未安装推送检查/);
+  assert.equal(existsSync(path('.git/hooks/pre-push')), false);
+  flow('install');
+  const after = diagnose();
+  assert.equal(after.status, 0, after.stdout + after.stderr);
+  assert.match(after.stdout, /未验证：GitHub/);
+  assert.doesNotMatch(after.stdout, /test@example.invalid|Workflow test/);
+  for (const file of ['richman-read', 'richman-confirmed'])
+    assert.equal(existsSync(path(`.git/${file}`)), false);
+  assert.equal(readFileSync(path('.git/config'), 'utf8'), config);
+  assert.equal(git('status', '--porcelain'), '');
+});
+
+test('doctor 核对推送目标、身份、技能与自定义钩子，不输出账号地址', (t) => {
+  const { path, git, flow, diagnose } = sandbox(t);
+  git('remote', 'add', 'origin', 'git@github.com:sixpence6/richman.git');
+  flow('install');
+  assert.equal(diagnose().status, 0);
+  git('remote', 'set-url', '--push', 'origin', 'https://private-example.invalid/alternate.git');
+  git('config', 'user.email', '');
+  git('config', 'core.hooksPath', 'external-hooks');
+  writeFileSync(path('.agents/skills/grill-me/SKILL.md'), '  ');
+  const result = diagnose();
+  assert.equal(result.status, 1);
+  for (const issue of ['origin', '姓名和邮箱', '不要覆盖', 'grill-me 技能入口文件'])
+    assert.ok(
+      result.stdout.split('\n').some((line) => line.startsWith('待处理：') && line.includes(issue)),
+      result.stdout,
+    );
+  assert.doesNotMatch(result.stdout, /private-example|external-hooks|本地检查通过/);
+});
+
+test('doctor 在没有 Git 时仍可提示下一步，在非仓库内不会误报成功', (t) => {
+  const { path, diagnose } = sandbox(t);
+  const missing = diagnose({ PATH: path('no-git') });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stdout, /未找到可用的 Git/);
+  const outside = diagnose({ GIT_DIR: path('not-a-repo') });
+  assert.equal(outside.status, 1);
+  assert.match(outside.stdout, /不要使用 ZIP/);
+  assert.doesNotMatch(outside.stdout, /本地检查通过/);
+});
 
 test('实际向临时仓库推送：未读、未确认、推送主线和新增提交后都要拦截', (t) => {
   const { git, flow, version, path } = sandbox(t);

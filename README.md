@@ -4,7 +4,7 @@
 
 我们想做一款融入财税知识的网页游戏。具体怎么玩、面向谁、用什么技术，由团队一起决定。
 
-**先看[项目进度与当前目标](docs/status.md)** · [第一次分工演练](docs/rehearsal.md) · [遇到困难，怎么求助](CONTRIBUTING.md#help)
+**[新人入门（可直接发到群里）](docs/start.md)** · [项目进度与当前目标](docs/status.md) · [第一次分工演练](docs/rehearsal.md) · [遇到困难，怎么求助](CONTRIBUTING.md#help)
 
 - **参加讨论**：打开[讨论提纲与决策记录](docs/discussion.md)。只想提想法，可以直接[发起讨论单](https://github.com/sixpence6/richman/issues/new?template=proposal.md)，不用安装开发工具。
 - **参与协作**：先读[贡献指南](CONTRIBUTING.md)。请 Agent 协助前，让它读 [AGENTS.md](AGENTS.md)。
@@ -12,9 +12,9 @@
 
 ## 第一次参与，不知道下一步做什么？
 
-用 Git 克隆后，在 Codex 里打开包含 `AGENTS.md` 的 `richman` 文件夹，核对来源后新开会话。三个 Skill 随仓库提供，不需要全局安装。其他 Agent 不一定自动识别，可以按下面的路径手动读取。
+用 Git 克隆后，在 WorkBuddy、豆包工作、Codex 等工具里打开包含 `AGENTS.md` 的 `richman` 文件夹，核对来源后新开会话。三个 Skill 随仓库提供，不需要全局安装。其他 Agent 不一定自动识别，可以按下面的路径手动读取。
 
-在项目里手动发 **`$teach`**，不用先学 Git。也可以直接说到哪儿了，例如：
+在项目里说 **「进入教学模式」** 或手动发 **`$teach`**，不用先学 Git。也可以直接说到哪儿了，例如：
 
 ```text
 $teach 我只想提一个玩法建议，需要装什么吗？
@@ -27,7 +27,7 @@ $teach 队友请我验收，我不懂代码，应该看什么？
 
 ## 有一个点子，还没想清楚？
 
-手动调用 **`$grill-me`**，每轮只聊一个玩家能感受到的问题。不问技术和架构，想不到可以说「给我几个例子」，想停就说「总结」。输出是讨论草稿，不会自动变成开发任务。
+说 **「进入反问模式」** 或手动调用 **`$grill-me`**，每轮只聊一个玩家能感受到的问题。不问技术和架构，想不到可以说「给我几个例子」，想停就说「总结」。输出是讨论草稿，不会自动变成开发任务。
 
 ```text
 $grill-me 我想把财税知识融进游戏，但不想让大家觉得像在考试。
@@ -37,7 +37,7 @@ $grill-me 我想把财税知识融进游戏，但不想让大家觉得像在考�
 
 ## 团队如何分工
 
-从[工单分工指南](docs/issues.md)开始。支持仓库 Skill 的客户端可以尝试 `$richman-team`；未自动发现时，把下面这句直接发给 Agent：
+从[工单分工指南](docs/issues.md)开始。说 **「进入项目协作模式」** 或尝试 `$richman-team`；未自动发现时，把下面这句直接发给 Agent：
 
 ```text
 先读 AGENTS.md 和 .agents/skills/richman-team/SKILL.md，按当前阶段工作。
