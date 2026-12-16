@@ -43,6 +43,8 @@ function sandbox(t) {
     '.github/ISSUE_TEMPLATE/task.md',
     '.github/ISSUE_TEMPLATE/question.md',
     'docs/issues.md',
+    '.agents/skills/grill-me/SKILL.md',
+    '.agents/skills/grill-me/references/scenes.md',
     '.agents/skills/teach/SKILL.md',
     '.agents/skills/richman-team/SKILL.md',
     '.agents/skills/richman-team/references/work.md',

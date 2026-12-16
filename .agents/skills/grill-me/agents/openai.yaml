@@ -1,0 +1,7 @@
+interface:
+  display_name: "Richman · 玩法反问陪练"
+  short_description: "每次只问一个玩家能感受到的问题，帮团队发现遗漏，不聊技术实现"
+  default_prompt: "$grill-me 请从玩家的角度反问我，帮我理清一个还没想完整的游戏点子。"
+
+policy:
+  allow_implicit_invocation: false
