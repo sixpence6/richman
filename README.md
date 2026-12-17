@@ -57,6 +57,6 @@ $grill-me 我想把财税知识融进游戏，但不想让大家觉得像在考�
 node tools/flow.mjs install
 ```
 
-提交后执行 `node tools/flow.mjs read`，自审后按输出确认，再推送任务分支。PR 由 `repo-check` 检查，另请一位队友独立复核。首次建仓和开启保护见[维护手册](docs/maintenance.md)，更换负责人按[交接清单](docs/handover.md)验收。
+提交后执行 `node tools/flow.mjs read`，自审后按输出确认，再推送任务分支。PR 由 `repo-check` 检查，采用 AI-first：Agent 先检查并解释证据，项目负责人审查和合并。首次建仓和开启保护见[维护手册](docs/maintenance.md)，更换负责人按[交接清单](docs/handover.md)验收。
 
-参与开发前，请维护者确认协作授权，阅读[贡献指南](CONTRIBUTING.md)和[许可条款](LICENSE)。请只提交有权分享的内容，注明第三方素材的来源和授权，勿上传真实票据、个人信息或密钥。
+参与开发前，请项目负责人确认协作授权，阅读[贡献指南](CONTRIBUTING.md)和[许可条款](LICENSE)。请只提交有权分享的内容，注明第三方素材的来源和授权，勿上传真实票据、个人信息或密钥。

@@ -29,7 +29,7 @@ function install() {
   const path = gitPath('hooks/pre-push');
   const custom = spawnSync('git', ['config', '--get', 'core.hooksPath']);
   if (custom.status !== 1)
-    throw Error('已有自定义 hooksPath 或无法确认配置，请维护者手动整合，不覆盖。');
+    throw Error('已有自定义 hooksPath 或无法确认配置，请项目负责人手动整合，不覆盖。');
   if (existsSync(path)) {
     if (text(path) !== hook) throw Error('已有其他 pre-push，请保留并联系维护者整合。');
   } else {
@@ -141,7 +141,7 @@ function doctor() {
       const custom = spawnSync('git', ['config', '--get', 'core.hooksPath']);
       const path = probe('rev-parse', '--git-path', 'hooks/pre-push');
       if (custom.status !== 1 || !path) {
-        report(false, '自定义或无法确认的钩子路径', '请维护者核对现有检查，不要覆盖。');
+        report(false, '自定义或无法确认的钩子路径', '请项目负责人核对现有检查，不要覆盖。');
       } else if (!existsSync(path)) {
         report(false, '尚未安装推送检查', '确认来源并阅读脚本后运行 node tools/flow.mjs install。');
       } else {
@@ -152,7 +152,7 @@ function doctor() {
         } catch {
           ready = false;
         }
-        report(ready, '项目推送检查内容和执行权限', '请维护者核对现有检查，不要覆盖。');
+        report(ready, '项目推送检查内容和执行权限', '请项目负责人核对现有检查，不要覆盖。');
       }
     }
   }
@@ -254,7 +254,7 @@ function checkPR() {
   }
   if (!lines.some((line) => line.toLowerCase() === '- [x] 已对照仓库规范自审全部差异'))
     throw Error('请先核对全部差异，再勾选 PR 自审项。');
-  console.log('PR 信息齐全，仍需独立人工审查。');
+  console.log('PR 信息齐全，仍需项目负责人独立人工审查。');
 }
 
 function reviewPlan(base) {
@@ -267,7 +267,7 @@ function reviewPlan(base) {
     .filter(Boolean);
   const changed = (pattern) => paths.some((path) => pattern.test(path));
   const demo = changed(/^demo\//);
-  const items = ['对照任务和已合并决策检查全部差异；由非作者复现并批准。'];
+  const items = ['对照任务和已合并决策检查全部差异；按目标分支 docs/review.md 核对验收证据与审批要求。'];
   if (
     changed(
       /^(tools\/|\.github\/|\.agents\/|AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|docs\/(review|maintenance|handover|issues|status|rehearsal)\.md)/,
