@@ -23,7 +23,7 @@
 | 现在能不能接 | `ready` 仅用于验收清晰、没有未完成硬前置且无人认领的子单。接单、重新受阻时移除                   |
 | 是否紧急     | 普通任务不标；确实优先才加 `priority:high` 并写理由。优先级不能解除依赖                          |
 
-[六个补充标签的定义](../.github/labels.json)是仓库维护清单，已在 `sixpence6/richman` 首次创建。后续改动不会自动同步到 GitHub。不另造「进行中」「已完成」「等待 #123」标签。有人认领看 Assignees，完成看关闭状态，待合并看关联 PR。找活时搜索 `is:issue is:open label:ready no:assignee`，仍需核对实际依赖。**标签与依赖不一致时，以实际交付物为准。**
+[六个补充标签的定义](../.github/labels.json)是仓库维护清单，已在 `tongshangguizhi/richman` 核对保留。后续改动不会自动同步到 GitHub。不另造「进行中」「已完成」「等待 #123」标签。有人认领看 Assignees，完成看关闭状态，待合并看关联 PR。找活时搜索 `is:issue is:open label:ready no:assignee`，仍需核对实际依赖。**标签与依赖不一致时，以实际交付物为准。**
 
 ## 例子：整理一份新人指南（虚构练习，不是游戏方案）
 

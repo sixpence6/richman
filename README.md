@@ -6,7 +6,7 @@
 
 **[新人入门（可直接发到群里）](docs/start.md)** · [项目进度与当前目标](docs/status.md) · [第一次分工演练](docs/rehearsal.md) · [遇到困难，怎么求助](CONTRIBUTING.md#help)
 
-- **参加讨论**：打开[讨论提纲与决策记录](docs/discussion.md)。只想提想法，可以直接[发起讨论单](https://github.com/sixpence6/richman/issues/new?template=proposal.md)，不用安装开发工具。
+- **参加讨论**：打开[讨论提纲与决策记录](docs/discussion.md)。只想提想法，可以直接[发起讨论单](https://github.com/tongshangguizhi/richman/issues/new?template=proposal.md)，不用安装开发工具。
 - **参与协作**：先读[贡献指南](CONTRIBUTING.md)。请 Agent 协助前，让它读 [AGENTS.md](AGENTS.md)。
 - **看个例子**：[金币小镇 · 展示原型](demo/README.md) 可以单独试玩，也可以跳过。它不是正式版本，不代表已决定的玩法、画风或技术方案。
 

@@ -93,7 +93,7 @@ function sandbox(t) {
 
 test('doctor 对新克隆只给建议，不安装、不确认、不改配置；安装后可通过', (t) => {
   const { path, git, flow, diagnose } = sandbox(t);
-  git('remote', 'add', 'origin', 'https://github.com/sixpence6/richman.git');
+  git('remote', 'add', 'origin', 'https://github.com/tongshangguizhi/richman.git');
   const config = readFileSync(path('.git/config'), 'utf8');
   const first = diagnose();
   assert.equal(first.status, 1);
@@ -112,9 +112,14 @@ test('doctor 对新克隆只给建议，不安装、不确认、不改配置；�
 
 test('doctor 核对推送目标、身份、技能与自定义钩子，不输出账号地址', (t) => {
   const { path, git, flow, diagnose } = sandbox(t);
-  git('remote', 'add', 'origin', 'git@github.com:sixpence6/richman.git');
+  git('remote', 'add', 'origin', 'git@github.com:tongshangguizhi/richman.git');
   flow('install');
   assert.equal(diagnose().status, 0);
+  git('remote', 'set-url', 'origin', 'https://github.com/sixpence6/richman.git');
+  const former = diagnose();
+  assert.equal(former.status, 1);
+  assert.match(former.stdout, /待处理：origin/);
+  git('remote', 'set-url', 'origin', 'git@github.com:tongshangguizhi/richman.git');
   git('remote', 'set-url', '--push', 'origin', 'https://private-example.invalid/alternate.git');
   git('config', 'user.email', '');
   git('config', 'core.hooksPath', 'external-hooks');

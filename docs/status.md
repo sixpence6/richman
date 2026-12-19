@@ -7,7 +7,7 @@
 | 提一个想法 | 从[讨论提纲](discussion.md)选一个问题                                                                             | 写一个具体例子，标为提议，不需要写代码                              |
 | 整理会议   | 对照[已确认的决定](discussion.md)                                                                                 | 分开写共识和分歧，附依据，交给队友核对                              |
 | 练习协作   | 跟着[第一次分工演练](rehearsal.md)走                                                                              | 从两个独立任务中选一个，先核对有没有人接                            |
-| 找实际任务 | 看[开放工单](https://github.com/sixpence6/richman/issues)和[相关改动](https://github.com/sixpence6/richman/pulls) | 按[分工指南](issues.md)确认负责人、前置交付与验收条件；没有就不硬凑 |
+| 找实际任务 | 看[开放工单](https://github.com/tongshangguizhi/richman/issues)和[相关改动](https://github.com/tongshangguizhi/richman/pulls) | 按[分工指南](issues.md)确认负责人、前置交付与验收条件；没有就不硬凑 |
 
 已经有[展示原型](../demo/README.md)和[协作流程](../CONTRIBUTING.md)。原型不代表正式玩法或技术选型。远端检查和权限是否通过验收，看[交接记录](handover.md)及实际设置。
 

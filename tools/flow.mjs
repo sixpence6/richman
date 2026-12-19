@@ -122,7 +122,7 @@ function doctor() {
     report(root === '', 'Git 工作区根目录', '打开用 Git 克隆的 richman 根目录，不要使用 ZIP。');
     if (root === '') {
       const official =
-        /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)sixpence6\/richman(?:\.git)?\/?$/i;
+        /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)tongshangguizhi\/richman(?:\.git)?\/?$/i;
       const urls = [
         probe('remote', 'get-url', '--all', 'origin'),
         probe('remote', 'get-url', '--push', '--all', 'origin'),

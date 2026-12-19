@@ -11,7 +11,7 @@
 以下为手动备选。安装 Git 和 Node.js 26（只用于协作工具，不决定正式游戏技术栈）。已有克隆可跳过前两行。先核对来源，阅读 `tools/flow.mjs` 后再安装。以下命令都在仓库根目录执行。
 
 ```sh
-git clone https://github.com/sixpence6/richman.git
+git clone https://github.com/tongshangguizhi/richman.git
 cd richman
 node tools/flow.mjs doctor
 ```
