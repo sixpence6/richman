@@ -1,6 +1,14 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  accessSync,
+  constants,
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const policy = ['AGENTS.md', 'CONTRIBUTING.md', 'docs/review.md', 'docs/discussion.md'];
@@ -21,14 +29,14 @@ function install() {
   const path = gitPath('hooks/pre-push');
   const custom = spawnSync('git', ['config', '--get', 'core.hooksPath']);
   if (custom.status !== 1)
-    throw Error('已有自定义 hooksPath 或无法确认配置，请维护者手动整合，不覆盖。');
+    throw Error('已有自定义 hooksPath 或无法确认配置，请项目负责人手动整合，不覆盖。');
   if (existsSync(path)) {
     if (text(path) !== hook) throw Error('已有其他 pre-push，请保留并联系维护者整合。');
   } else {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, hook, { flag: 'wx', mode: 0o755 });
   }
-  console.log('本地推送检查已安装。下一步：node tools/flow.mjs read');
+  console.log('本地推送检查已安装。下一步：node tools/flow.mjs doctor');
 }
 
 function receipt(head, version) {
@@ -88,13 +96,102 @@ function prePush() {
   }
 }
 
-function check() {
+function doctor() {
+  const pending = [];
+  const report = (ok, label, fix) => {
+    console.log(ok ? `通过：${label}` : `待处理：${label}。${fix}`);
+    if (!ok) pending.push(fix);
+  };
+  const probe = (...args) => {
+    try {
+      return git(...args);
+    } catch {
+      return null;
+    }
+  };
+  console.log('Richman 本地环境自检（只读，不联网）');
+  report(
+    process.versions.node.startsWith('26.'),
+    `Node.js ${process.version}`,
+    '请切换到 Node.js 26。',
+  );
+  const version = probe('--version');
+  report(version, version || '未找到可用的 Git', '检查 Git 安装并重新打开终端。');
+  if (version) {
+    const root = probe('rev-parse', '--show-prefix');
+    report(root === '', 'Git 工作区根目录', '打开用 Git 克隆的 richman 根目录，不要使用 ZIP。');
+    if (root === '') {
+      const official =
+        /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)tongshangguizhi\/richman(?:\.git)?\/?$/i;
+      const urls = [
+        probe('remote', 'get-url', '--all', 'origin'),
+        probe('remote', 'get-url', '--push', '--all', 'origin'),
+      ];
+      report(
+        urls.every((url) => url && official.test(url)),
+        'origin 读取和推送地址指向原仓库',
+        '请与负责人核对 origin；使用 Fork 或自定义地址时不要直接改配置。',
+      );
+      const identity = ['user.name', 'user.email'].every((key) => probe('config', '--get', key));
+      report(
+        identity,
+        'Git 提交姓名和邮箱已填写',
+        '请确认自己的 Git 提交姓名和公开用邮箱，不能借用队友身份。',
+      );
+      const custom = spawnSync('git', ['config', '--get', 'core.hooksPath']);
+      const path = probe('rev-parse', '--git-path', 'hooks/pre-push');
+      if (custom.status !== 1 || !path) {
+        report(false, '自定义或无法确认的钩子路径', '请项目负责人核对现有检查，不要覆盖。');
+      } else if (!existsSync(path)) {
+        report(false, '尚未安装推送检查', '确认来源并阅读脚本后运行 node tools/flow.mjs install。');
+      } else {
+        let ready = false;
+        try {
+          accessSync(path, constants.X_OK);
+          ready = text(path) === hook;
+        } catch {
+          ready = false;
+        }
+        report(ready, '项目推送检查内容和执行权限', '请项目负责人核对现有检查，不要覆盖。');
+      }
+    }
+  }
+  for (const name of ['teach', 'grill-me', 'richman-team']) {
+    let found = false;
+    try {
+      found = Boolean(text(`.agents/skills/${name}/SKILL.md`).trim());
+    } catch {
+      found = false;
+    }
+    report(found, `${name} 技能入口文件`, '请检查是否打开完整的项目目录。');
+  }
+  try {
+    validateDocs();
+    report(true, '仓库文档、链接与模板');
+  } catch (error) {
+    report(
+      false,
+      '仓库文档、链接或模板异常',
+      error.code ? '检查项目文件是否齐全且可读。' : error.message,
+    );
+  }
+  console.log('未验证：GitHub 登录与写入权限、客户端是否实际加载技能。');
+  if (pending.length) {
+    console.log(`仍可参与讨论。下一步：${pending[0]}`);
+    process.exitCode = 1;
+  } else {
+    console.log('本地检查通过。下一步：按 docs/start.md 试用教学模式或参加分工演练。');
+  }
+}
+
+function validateDocs() {
   const docs = [
     ...policy,
     'README.md',
     'LICENSE',
     'docs/maintenance.md',
     'docs/status.md',
+    'docs/start.md',
     'docs/rehearsal.md',
     'docs/content.md',
     '.github/ISSUE_TEMPLATE/task.md',
@@ -126,6 +223,10 @@ function check() {
   for (const key of ['规范版本', ...fields]) {
     if (!form.includes(`${key}：`)) throw Error(`PR 模板缺少字段：${key}`);
   }
+}
+
+function check() {
+  validateDocs();
   console.log(`仓库文档与模板检查通过。规范版本：${digest(rules())}`);
 }
 
@@ -153,7 +254,7 @@ function checkPR() {
   }
   if (!lines.some((line) => line.toLowerCase() === '- [x] 已对照仓库规范自审全部差异'))
     throw Error('请先核对全部差异，再勾选 PR 自审项。');
-  console.log('PR 信息齐全，仍需独立人工审查。');
+  console.log('PR 信息齐全，仍需项目负责人独立人工审查。');
 }
 
 function reviewPlan(base) {
@@ -166,7 +267,7 @@ function reviewPlan(base) {
     .filter(Boolean);
   const changed = (pattern) => paths.some((path) => pattern.test(path));
   const demo = changed(/^demo\//);
-  const items = ['对照任务和已合并决策检查全部差异；由非作者复现并批准。'];
+  const items = ['对照任务和已合并决策检查全部差异；按目标分支 docs/review.md 核对验收证据与审批要求。'];
   if (
     changed(
       /^(tools\/|\.github\/|\.agents\/|AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|docs\/(review|maintenance|handover|issues|status|rehearsal)\.md)/,
@@ -196,6 +297,9 @@ function reviewPlan(base) {
 try {
   const [, , action, value] = process.argv;
   switch (action) {
+    case 'doctor':
+      doctor();
+      break;
     case 'install':
       install();
       break;
@@ -219,7 +323,7 @@ try {
       break;
     default:
       throw Error(
-        '用法：node tools/flow.mjs install | read | confirm <版本> | check | pr | review [基准提交]',
+        '用法：node tools/flow.mjs doctor | install | read | confirm <版本> | check | pr | review [基准提交]',
       );
   }
 } catch (error) {
