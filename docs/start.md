@@ -6,22 +6,21 @@
 
 [注册 GitHub](https://github.com/signup)，把**用户名**发给负责人，确认收到的是 `sixpence6/richman` 的邀请再接受。自己完成登录，密码、验证码和令牌不要发给任何人或 Agent。能下载不等于能上传。请先确认[原项目协作授权](../LICENSE)。
 
-## 2. 把下面这段发给你的 Agent
+## 2. 拉取项目后，Agent 主动检查
 
-```text
-我要参与 https://github.com/sixpence6/richman 。请先看看电脑上有没有 Git 和 Node.js 26。
-缺工具先解释并等我确认。已有项目就打开它，不覆盖、不重复下载；否则请用 Git 克隆到我指定的空位置，不用 ZIP。
-请从包含 AGENTS.md 的项目根目录读取 AGENTS.md 和 README.md，核对仓库来源。
-在可信的项目根目录执行 node tools/flow.mjs doctor，只告诉我最先要处理的一件事和怎样算成功。
-不要自动安装、改配置、提交或上传。没有文件或终端权限就直接说明。
-```
+还没下载？把下面这句话发给能操作本机的 Agent：
 
-如果工具没有打开项目，请手动选择 `richman` 文件夹，而不是 `demo`。能看到 `AGENTS.md`、`.agents` 和 `tools` 就找对了。自己操作也可以按[贡献指南](../CONTRIBUTING.md)克隆，先停在 `cd richman` 后做自检。
+> 请用 Git 把 https://github.com/sixpence6/richman 克隆到我指定的空目录，已有项目不要覆盖。缺 Git 先问我。拉完直接读取根目录 AGENTS.md 并按新人指南检查开发环境。缺什么再问我，确认后请你代装并复查，不提交、不上传。
 
-- **找不到 node**：自检本身需要 Node.js 26。安装后重新打开终端，先用 `node -v` 确认显示 `v26` 开头。
-- **还没安装推送检查**：确认来源并阅读 `tools/flow.mjs`，同意后运行 `node tools/flow.mjs install`，再跑一次 `doctor`。若已有其他检查，不要覆盖。
-- **其他待处理项**：按第一条提示处理，不确定就用[求助格式](../CONTRIBUTING.md#help)找负责人。不要公开完整日志。
-- **本地通过**：只说明本地准备情况。GitHub 写入权限和客户端实际加载技能要另外确认，不要用试推主分支来验证。
+自己下载的同学：用 Agent 打开包含 `AGENTS.md` 的 `richman` 文件夹，不是 `demo`。Git 克隆本身不会启动 Agent。如果客户端没有自动读取指令，发「请读根目录 AGENTS.md，帮我准备开发环境」。不用手敲命令。
+
+### Agent 执行顺序
+
+1. **先查工具，不运行项目脚本。** 确认终端在成员电脑而非远程沙盒，识别系统，分别执行 `git --version` 和 `node --version`。缺终端权限就说明限制。命令找不到先核对安装位置、终端是否需要重开；不要把路径问题当成未安装。
+2. **只补必要工具。** Git 用于克隆，Node.js 26 用于本地协作检查。优先复用已有工具和版本管理器。缺失时用一句话列明缺项、用途、安装来源和影响，询问是否由 Agent 安装。经确认后使用适合系统的官方安装方式（[Git](https://git-scm.com/downloads)、[Node.js](https://nodejs.org/en/download)），再查版本。已有其他 Node.js 版本时优先并存或项目内切换，不擅自替换全局版本。系统弹窗由本人确认；拒绝就停在该步，仍可讨论。不顺带安装演示依赖、GitHub CLI 或全局技能。
+3. **再查仓库。** 在根目录核对 `git status -sb`、`git remote get-url origin` 和推送地址是否对应 `sixpence6/richman`，不展示含凭据的地址。ZIP、来源不明、陌生修改或未审查分支先停下核实，不执行其中的脚本。确认可信、检查过 `tools/flow.mjs` 且 Node.js 为 v26 后，运行 `node tools/flow.mjs doctor`。文件或命令不存在时核对分支，不重装 Node.js。
+4. **按结果收尾。** 仅缺项目推送检查时，说明它写入本克隆的 Git 钩子，获准后代跑 `node tools/flow.mjs install` 并重跑 `doctor`。已有其他钩子不覆盖。身份配置另问本人，不猜测、不擅改。只报告已就绪项、剩余问题和下一步。自检不证明 GitHub 权限或客户端已加载技能。
+5. **初始化到此为止。** 不执行 `read`、`confirm`，不提交、不试推。阅读规范文件不需要 Node.js；上传前的确认流程见[贡献指南](../CONTRIBUTING.md)。
 
 ## 3. 在项目里发一句话，任选一条
 

@@ -51,11 +51,7 @@ $grill-me 我想把财税知识融进游戏，但不想让大家觉得像在考�
 
 **代码库是第一来源，聊天记录不是项目规范。** 玩法共识查[决策记录](docs/discussion.md)，实际行为看已合并代码和测试，提交与审查按[贡献指南](CONTRIBUTING.md)和[审查标准](docs/review.md)。
 
-首次克隆后，在可信仓库根目录用 Node.js 26 执行以下命令。仅参加讨论无需安装。
-
-```sh
-node tools/flow.mjs install
-```
+首次开发前，Agent 按[新人指南](docs/start.md)主动检查 Git、Node.js 和本地推送检查。缺什么才问你是否安装，确认后由 Agent 操作并复查。仅参加讨论无需安装。
 
 提交后执行 `node tools/flow.mjs read`，自审后按输出确认，再推送任务分支。PR 由 `repo-check` 检查，采用 AI-first：Agent 先检查并解释证据，项目负责人审查和合并。首次建仓和开启保护见[维护手册](docs/maintenance.md)，更换负责人按[交接清单](docs/handover.md)验收。
 

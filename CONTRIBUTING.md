@@ -4,17 +4,23 @@
 
 ## 1. 每台电脑首次准备
 
-第一次用 Agent？先看[新人指南](docs/start.md)。克隆后、安装检查前，在项目根目录用 `node tools/flow.mjs doctor` 做只读自检。它不会登录、安装或推送；已有其他检查时先联系项目负责人。
+第一次用 Agent？先看[新人指南](docs/start.md)。Agent 先检查 Git 和 Node.js 26，工具齐全后才运行 `node tools/flow.mjs doctor`。它不会登录、安装或推送；已有其他检查时先联系项目负责人。
 
 开发前阅读[使用许可](LICENSE)。请项目负责人通过仓库协作邀请或在工单中明确授权你为原项目贡献，保留授权记录。不要把公开可读、Fork 或 `ready` 当成授权。提交原创贡献表示同意按该许可供原项目及后续团队维护。
 
-安装 Git 和 Node.js 26（只用于协作工具，不决定正式游戏技术栈）。已有克隆可跳过前两行。先核对来源，阅读 `tools/flow.mjs` 后再安装。以下命令都在仓库根目录执行。
+以下为手动备选。安装 Git 和 Node.js 26（只用于协作工具，不决定正式游戏技术栈）。已有克隆可跳过前两行。先核对来源，阅读 `tools/flow.mjs` 后再安装。以下命令都在仓库根目录执行。
 
 ```sh
 git clone https://github.com/sixpence6/richman.git
 cd richman
+node tools/flow.mjs doctor
+```
+
+只在确认缺少本项目推送检查且同意安装时继续：
+
+```sh
 node tools/flow.mjs install
-node tools/flow.mjs read
+node tools/flow.mjs doctor
 ```
 
 `install` 只在这份克隆的 Git 目录安装推送前检查，不需要管理员权限或 npm 依赖。重新克隆要再安装。已有钩子或自定义路径时不要覆盖，联系项目负责人。已获协作授权但没有写权限的贡献者将上面的克隆地址换成自己的 Fork 地址，先同步上游，向原仓库 `main` 提 PR。

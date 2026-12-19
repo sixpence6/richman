@@ -36,7 +36,7 @@ function install() {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, hook, { flag: 'wx', mode: 0o755 });
   }
-  console.log('本地推送检查已安装。下一步：node tools/flow.mjs read');
+  console.log('本地推送检查已安装。下一步：node tools/flow.mjs doctor');
 }
 
 function receipt(head, version) {
